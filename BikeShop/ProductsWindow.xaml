@@ -59,6 +59,26 @@
                 <Style TargetType="ListBoxItem">
                     <Setter Property="Padding" Value="0"/>
                     <Setter Property="Margin" Value="0,3"/>
+                    <!-- Свой шаблон контейнера: фон строки полностью управляется
+                         триггерами ниже (скидка >15% — #483D8B, нет на складе —
+                         серый), без системной подсветки наведения мыши -->
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListBoxItem">
+                                <Border x:Name="ItemBorder"
+                                        Background="{TemplateBinding Background}"
+                                        BorderBrush="Transparent" BorderThickness="2">
+                                    <ContentPresenter/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="ItemBorder"
+                                                Property="BorderBrush" Value="#483D8B"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding IsOutOfStock}" Value="True">
                             <Setter Property="Background" Value="LightGray"/>
@@ -81,24 +101,24 @@
                             <Image Source="{Binding PhotoPath}" Width="120" Height="80"
                                    Stretch="UniformToFill" Margin="0,0,10,0"/>
                             <StackPanel Grid.Column="1">
-                                <TextBlock Style="{StaticResource BaseTextStyle}"
+                                <TextBlock x:Name="InfoText1" Style="{StaticResource BaseTextStyle}"
                                            FontWeight="Bold" TextWrapping="Wrap">
                                     <Run Text="{Binding ProductName}"/>
                                     <Run Text=" | "/>
                                     <Run Text="{Binding CategoryName}"/>
                                 </TextBlock>
-                                <TextBlock Style="{StaticResource BaseTextStyle}"
+                                <TextBlock x:Name="InfoText2" Style="{StaticResource BaseTextStyle}"
                                            TextWrapping="Wrap">
                                     <Run Text="Описание: "/>
                                     <Run Text="{Binding ProductDescription}"/>
                                 </TextBlock>
-                                <TextBlock Style="{StaticResource BaseTextStyle}">
+                                <TextBlock x:Name="InfoText3" Style="{StaticResource BaseTextStyle}">
                                     <Run Text="Производитель: "/>
                                     <Run Text="{Binding ManufacturerName}"/>
                                     <Run Text="  |  Поставщик: "/>
                                     <Run Text="{Binding SupplierName}"/>
                                 </TextBlock>
-                                <TextBlock Style="{StaticResource BaseTextStyle}">
+                                <TextBlock x:Name="InfoText4" Style="{StaticResource BaseTextStyle}">
                                     <Run Text="На складе: "/>
                                     <Run Text="{Binding ProductQuantityInStock}"/>
                                     <Run Text="{Binding UnitName}"/>
@@ -142,6 +162,14 @@
                             </StackPanel>
                         </Grid>
                     </Border>
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding HasBigDiscount}" Value="True">
+                            <Setter TargetName="InfoText1" Property="Foreground" Value="White"/>
+                            <Setter TargetName="InfoText2" Property="Foreground" Value="White"/>
+                            <Setter TargetName="InfoText3" Property="Foreground" Value="White"/>
+                            <Setter TargetName="InfoText4" Property="Foreground" Value="White"/>
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
