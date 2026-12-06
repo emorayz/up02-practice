@@ -1,0 +1,40 @@
+<Window x:Class="BikeShop.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Авторизация" Width="420" Height="340"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Icon="images/icon.ico"
+        Background="{StaticResource BackgroundBrush}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Image Source="images/logo.png" Height="60" Margin="0,0,0,10"/>
+
+        <TextBlock Text="Авторизация" Style="{StaticResource HeaderTextStyle}"
+                   Grid.Row="1" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="2">
+            <TextBlock Text="Логин" Style="{StaticResource BaseTextStyle}"/>
+            <TextBox x:Name="LoginTextBox" Style="{StaticResource BaseTextBoxStyle}"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Margin="0,6,0,6">
+            <TextBlock Text="Пароль" Style="{StaticResource BaseTextStyle}"/>
+            <PasswordBox x:Name="PasswordBox" FontFamily="{StaticResource BaseFont}"
+                         FontSize="14" Padding="6,3" Margin="4"/>
+        </StackPanel>
+
+        <Button x:Name="LoginButton" Content="Войти" Grid.Row="4"
+                Style="{StaticResource BaseButtonStyle}" Click="LoginButton_Click"/>
+
+        <Button x:Name="GuestButton" Content="Войти как гость" Grid.Row="5"
+                Style="{StaticResource BaseButtonStyle}" Click="GuestButton_Click"/>
+    </Grid>
+</Window>

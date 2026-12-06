@@ -1,0 +1,78 @@
+<Window x:Class="BikeShop.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление/редактирование товара" Width="640" Height="620"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Icon="images/icon.ico"
+        Background="{StaticResource BackgroundBrush}">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="HeaderTextBlock" Text="Добавление товара"
+                   Style="{StaticResource HeaderTextStyle}" Grid.Row="0"
+                   Margin="0,0,0,8"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,4">
+                    <Image x:Name="PhotoImage" Width="150" Height="100"
+                           Stretch="UniformToFill"/>
+                    <Button Content="Выбрать фото (300х200)"
+                            Style="{StaticResource BaseButtonStyle}"
+                            VerticalAlignment="Center" Margin="10,0,0,0"
+                            Click="SelectPhotoButton_Click"/>
+                </StackPanel>
+
+                <TextBlock Text="ID товара (при редактировании — только чтение)"
+                           Style="{StaticResource BaseTextStyle}"/>
+                <TextBox x:Name="IdTextBox" Style="{StaticResource BaseTextBoxStyle}"
+                         IsReadOnly="True" Visibility="Collapsed"/>
+
+                <TextBlock Text="Артикул" Style="{StaticResource BaseTextStyle}"/>
+                <TextBox x:Name="ArticleTextBox" Style="{StaticResource BaseTextBoxStyle}"/>
+
+                <TextBlock Text="Наименование товара" Style="{StaticResource BaseTextStyle}"/>
+                <TextBox x:Name="NameTextBox" Style="{StaticResource BaseTextBoxStyle}"/>
+
+                <TextBlock Text="Категория товара" Style="{StaticResource BaseTextStyle}"/>
+                <ComboBox x:Name="CategoryComboBox" Style="{StaticResource BaseComboBoxStyle}"/>
+
+                <TextBlock Text="Описание товара" Style="{StaticResource BaseTextStyle}"/>
+                <TextBox x:Name="DescriptionTextBox" Style="{StaticResource BaseTextBoxStyle}"
+                         TextWrapping="Wrap" Height="60" AcceptsReturn="True"/>
+
+                <TextBlock Text="Производитель" Style="{StaticResource BaseTextStyle}"/>
+                <ComboBox x:Name="ManufacturerComboBox" Style="{StaticResource BaseComboBoxStyle}"/>
+
+                <TextBlock Text="Поставщик" Style="{StaticResource BaseTextStyle}"/>
+                <ComboBox x:Name="SupplierComboBox" Style="{StaticResource BaseComboBoxStyle}"/>
+
+                <TextBlock Text="Цена (неотрицательная, может включать сотые)"
+                           Style="{StaticResource BaseTextStyle}"/>
+                <TextBox x:Name="PriceTextBox" Style="{StaticResource BaseTextBoxStyle}"/>
+
+                <TextBlock Text="Единица измерения" Style="{StaticResource BaseTextStyle}"/>
+                <ComboBox x:Name="UnitComboBox" Style="{StaticResource BaseComboBoxStyle}"/>
+
+                <TextBlock Text="Количество на складе (неотрицательное)"
+                           Style="{StaticResource BaseTextStyle}"/>
+                <TextBox x:Name="QuantityTextBox" Style="{StaticResource BaseTextBoxStyle}"/>
+
+                <TextBlock Text="Действующая скидка, %" Style="{StaticResource BaseTextStyle}"/>
+                <TextBox x:Name="DiscountTextBox" Style="{StaticResource BaseTextBoxStyle}"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,8,0,0">
+            <Button Content="Сохранить" Style="{StaticResource BaseButtonStyle}"
+                    Click="SaveButton_Click"/>
+            <Button Content="Назад" Style="{StaticResource BaseButtonStyle}"
+                    Click="BackButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

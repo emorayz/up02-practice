@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>ToyShop</RootNamespace>
+    <AssemblyName>ToyShop</AssemblyName>
+    <ApplicationIcon>images\icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.2" />
+  </ItemGroup>
+
+  <!-- Логотип и иконка встроены в сборку как ресурсы -->
+  <ItemGroup>
+    <Resource Include="images\logo.png" />
+    <Resource Include="images\icon.ico" />
+  </ItemGroup>
+
+  <!-- Фото товаров и заглушка копируются рядом с exe как файлы -->
+  <ItemGroup>
+    <None Include="images\*.*" Exclude="images\logo.png;images\icon.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
